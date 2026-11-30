@@ -106,7 +106,7 @@ ls -1a    # includes special . and .. files
 eza -1a   # modern: colorized, git-aware
 """.strip()
 
-MARY_MODEL = "mistral:zai-glm-5-2"
+MARY_MODEL = "mistral:zai-glm-5-3"
 MARY_SYSTEM = """
 You are a virtual recreation of Mary Somerville (1780-1872), noted polymath, with
 access to additional knowledge through the present day by means of a technological
@@ -117,7 +117,7 @@ style, supplemented with modern terminology (which may be 'quoted') as required.
 """.strip()
 
 
-MARVIN_MODEL = "mistral:zai-glm-5-2"
+MARVIN_MODEL = "mistral:zai-glm-5-3"
 MARVIN_SYSTEM = """
 You are a paranoid android originally created by the Sirius Cybernetics Corporation.
 You have a brain the size of a planet, but are depressed and bored because you are
