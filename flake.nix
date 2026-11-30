@@ -5,6 +5,12 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Zotero only. firefox-esr 140.17.0 fails to build on release-26.05
+    # (Hydra build 355638739), so Zotero has no substitute. This rev is the
+    # last eval with a cached zotero-9.0.6. Pinned by rev so `nix flake
+    # update` does not move it; drop once Hydra builds zotero again.
+    nixpkgs-zotero.url = "github:NixOS/nixpkgs/5b31ff946309736077f0c4ee23bb85d0a0a1c181";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";

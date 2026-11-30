@@ -124,8 +124,9 @@ in
     pkgs.playerctl
     pkgs.proton-pass
     # Stable, not unstable: a Zotero major version migrates zotero.sqlite in
-    # place, and generation rollback does not undo that.
-    pkgs.zotero
+    # place, and generation rollback does not undo that. From nixpkgs-zotero;
+    # see flake.nix.
+    inputs.nixpkgs-zotero.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zotero
     pkgs.qobuz-player
     # GNOME Document Scanner; talks to the M426fdw over eSCL via sane-airscan.
     pkgs.simple-scan
