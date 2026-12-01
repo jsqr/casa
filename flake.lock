@@ -3,11 +3,11 @@
     "ashokan": {
       "flake": false,
       "locked": {
-        "lastModified": 1795558632,
-        "narHash": "sha256-5Gh/CcCD7HzxXdGHTlqJ//3OcwLcRse5Rx9ds/YiosM=",
+        "lastModified": 1796082476,
+        "narHash": "sha256-N4giG2nwSiYSfrYxen/tdDl46QiaBOvzsLodGeCBWfA=",
         "ref": "main",
-        "rev": "eb47a5466b5d51c58163dfe70677563ef68feb23",
-        "revCount": 49,
+        "rev": "ef767d2796aed6f96156a9bcd81b914eb81b1dab",
+        "revCount": 52,
         "type": "git",
         "url": "ssh://git@github.com/jsqr/ashokan.git"
       },
@@ -210,11 +210,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796001216,
-        "narHash": "sha256-Bb+EZ9HMzHTEmd7mb4LV4eZN0W0M9P5VBEleWpB6iws=",
+        "lastModified": 1796096947,
+        "narHash": "sha256-gz6mKcV0TF0PEBp3/vbTybXD/QF3YA2DDcM+1LuG64I=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "9821cc37407a6e74579c0dd99533aa8d6d11740e",
+        "rev": "6246c873ccb8d6cac6612e81d453d08f68ad6614",
         "type": "github"
       },
       "original": {
