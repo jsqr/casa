@@ -114,10 +114,11 @@
   };
 
   # lpadmin -m everywhere fetches the printer's IPP attributes, so the first
-  # run of ensure-printers must happen on the printer's LAN. The queue then
-  # persists in /var/lib/cups. SuccessExitStatus keeps later rebuilds away
-  # from home — where the query cannot succeed and does not need to — from
-  # reporting a failed unit.
+  # provisioning run must happen on the printer's LAN. The queue then
+  # persists in /var/lib/cups. Provisioning runs as cups.service's
+  # ExecStartPost under set -e; away from home the query fails, and that
+  # would fail cupsd itself. The script ends in an echo, so set +e makes the
+  # hook succeed.
   hardware.printers = {
     ensureDefaultPrinter = "laserjet";
     ensurePrinters = [{
@@ -132,7 +133,7 @@
       };
     }];
   };
-  systemd.services.ensure-printers.serviceConfig.SuccessExitStatus = "1";
+  systemd.services.cups.postStart = lib.mkBefore "set +e";
 
   # Scanning over eSCL, which the printer serves at /eSCL. sane's own escl
   # backend is disabled so airscan does not list the scanner twice.

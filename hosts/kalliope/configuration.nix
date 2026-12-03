@@ -24,8 +24,6 @@ in
 
   # No system.autoUpgrade; kalliope is updated by hand via ~/bin/update.
 
-  # systemd initrd unlocks the LUKS container declared in disko.nix, and is
-  # required for a later TPM2 enrolment via systemd-cryptenroll.
   boot = {
     loader.systemd-boot.enable = true;
     loader.systemd-boot.configurationLimit = 10;
@@ -33,7 +31,6 @@ in
     # No cmdline editor. Doesn't matter while LUKS prompts for a passphrase, but
     # after TPM2 enrolment `e` would then be a root shell on decrypted data.
     loader.systemd-boot.editor = false;
-    initrd.systemd.enable = true;
     supportedFilesystems = [ "btrfs" ];
     tmp.cleanOnBoot = true;
 
@@ -176,17 +173,24 @@ in
   # ------------------------------------------------------------------
   nixpkgs.overlays = [ (_: _: { llama-cpp = unstable.llama-cpp-vulkan; }) ];
 
+  # Zotero bundles Mozilla's prebuilt ESR 140, which nixpkgs marks unfree and,
+  # since its 2026-10-13 end of life, insecure. Zotero upstream ships the same
+  # runtime. The exact version is named so the next bump asks again.
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    lib.getName pkg == "firefox-esr-140-bin-unwrapped";
+  nixpkgs.config.permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
+
   services.llama-cpp = {
     enable = true;
 
     # Router LRU cap, as on melpomene: 3 of the 4 presets, so both embedders
     # and one chat model fit. No -ngl: --fit sizes offload to the Vulkan
     # heap, which is shared system RAM here.
-    extraFlags = [ "--models-max" "3" ];
+    settings.models-max = 3;
 
     # Preset keys are long CLI flags minus the dashes. E4B and the two Qwen3
     # embedders are in lib/llama-presets.nix; the 12B is local.
-    modelsPreset = (import ../../lib/llama-presets.nix) // {
+    settings.models-preset = pkgs.writeText "llama-models.ini" (lib.generators.toINI { } ((import ../../lib/llama-presets.nix) // {
       "gemma-4-12B" = {
         hf-repo = "unsloth/gemma-4-12B-it-qat-GGUF";
         hf-file = "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf";
@@ -195,7 +199,7 @@ in
         ctx-size = "8192";
         sleep-idle-seconds = "600";
       };
-    };
+    }));
   };
 
   # The unit runs with HOME=/, so mesa gives up on its pipeline cache and

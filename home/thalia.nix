@@ -14,8 +14,7 @@ in
   home.username = "jj";
   home.homeDirectory = "/Users/jj";
 
-  # julia-mono from unstable: nixos-26.05 is still on 0.062.
-  home.packages = [ unstable.claude-code pkgs.postgresql_18 unstable.julia-mono ];
+  home.packages = [ unstable.claude-code pkgs.postgresql_18 pkgs.julia-mono ];
 
   programs.gh.enable = true;
 

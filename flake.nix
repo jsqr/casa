@@ -2,17 +2,11 @@
   description = "jsqr/casa - NixOS (melpomene, kalliope) + Home Manager (thalia)";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # Zotero only. firefox-esr 140.17.0 fails to build on release-26.05
-    # (Hydra build 355638739), so Zotero has no substitute. This rev is the
-    # last eval with a cached zotero-9.0.6. Pinned by rev so `nix flake
-    # update` does not move it; drop once Hydra builds zotero again.
-    nixpkgs-zotero.url = "github:NixOS/nixpkgs/5b31ff946309736077f0c4ee23bb85d0a0a1c181";
-
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -63,14 +57,6 @@
       flake = false;
     };
 
-    # Only for homeModules.default: home-manager release-26.05 has no
-    # programs.noctalia (master does). The package itself comes from
-    # nixpkgs-unstable — see home/shells/noctalia.nix.
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     # Not in nixpkgs; Linux only.
     negpy = {
       url = "github:marcinz606/NegPy";
@@ -98,7 +84,6 @@
         home-manager.nixosModules.home-manager
         inputs.disko.nixosModules.disko
         inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series3
-        { home-manager.sharedModules = [ inputs.noctalia.homeModules.default ]; }
         ./hosts/kalliope/configuration.nix
       ];
     };

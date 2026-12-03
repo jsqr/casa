@@ -5,17 +5,10 @@
 #
 # v5 merges every *.toml in ~/.config/noctalia, which Nix controls and makes
 # read-only, with runtime overrides in $XDG_STATE_HOME/noctalia/settings.toml.
-#
-# v5 is 5.0.0-beta.x and only in nixpkgs-unstable, so this layer is not
-# pinned to 26.05 like the rest of the system.
-{ config, pkgs, lib, inputs, ... }:
+{ config, pkgs, lib, ... }:
 
 let
   k = import ../../lib/kanagawa;
-
-  pkgsUnstable = import inputs.nixpkgs-unstable {
-    inherit (pkgs.stdenv.hostPlatform) system;
-  };
 
   # Material 3 names, specific to this consumer. Noctalia's bundled "Kanagawa"
   # is wave/lotus, not dragon.
@@ -82,13 +75,6 @@ in
 
   programs.noctalia = {
     enable = true;
-
-    # inputs.noctalia's homeModules.default sets this with mkDefault,
-    # pointing at its own flake's package. A plain assignment takes priority,
-    # and the module system does not evaluate the losing definition, so that
-    # package is never built. This uses the cached nixpkgs-unstable build
-    # instead.
-    package = pkgsUnstable.noctalia;
 
     systemd.enable = true;
 

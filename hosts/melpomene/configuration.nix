@@ -182,7 +182,7 @@ in
 
   # ------------------------------------------------------------------
   # llama.cpp embedding server.
-  # modelsPreset is rendered to an INI file and passed via --models-preset
+  # The presets are rendered to an INI file and passed via --models-preset.
   # ------------------------------------------------------------------
   services.llama-cpp = {
     enable = true;
@@ -190,11 +190,11 @@ in
     # Router LRU cap. 4 of the 5 presets: both embedders plus two chat
     # models. Everything but the 0.6B embedder releases its weights on
     # sleep-idle-seconds, so this is not 4 models' worth of resident RAM.
-    extraFlags = [ "--models-max" "4" ];
+    settings.models-max = 4;
 
     # E4B (for ask --local) and the two Qwen3 embedders are in
     # lib/llama-presets.nix. The two below are this host's own.
-    modelsPreset = (import ../../lib/llama-presets.nix) // {
+    settings.models-preset = pkgs.writeText "llama-models.ini" (lib.generators.toINI { } ((import ../../lib/llama-presets.nix) // {
       # MoE chat models; 3-4B params are active per token
       # UD-Q4_K_XL is unsloth's dynamic 4-bit (important layers upcast to
       # 8/16-bit). jinja = "on" uses each model's built-in chat template.
@@ -216,7 +216,7 @@ in
         ctx-size = "32768";
         sleep-idle-seconds = "600";
       };
-    };
+    }));
   };
 
   virtualisation.docker = {
@@ -264,10 +264,10 @@ in
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish = {
-      enable = true;
-      addresses = true;
-      domain = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
+      publish-domain = true;
     };
   };
 

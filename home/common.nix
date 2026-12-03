@@ -305,7 +305,7 @@ let
       ]);
       # zig-ts-mode requires the tree-sitter-grammars zig grammar, not the one
       # in treesit-grammars.
-      zig = unstable.tree-sitter-grammars.tree-sitter-zig;
+      zig = pkgs.tree-sitter-grammars.tree-sitter-zig;
       dylib = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
     in
     pkgs.runCommand "emacs-treesit-grammars" { } ''
@@ -364,7 +364,9 @@ in
   };
 
   # No `colors`: that bakes one palette into FZF_DEFAULT_OPTS at login.
+  # Ctrl-R belongs to atuin, which is sourced after fzf.
   programs.fzf.enable = true;
+  programs.fzf.historyWidget.command = "";
   programs.zoxide.enable = true;
 
   # The theme is set in config.toml with no env override, so light mode needs a
@@ -434,12 +436,9 @@ in
       kanagawa-themes
       citar
       citar-denote
+      minuet
     ]) ++ [
-      # Newer than nixos-26.05's 20260424.430, which mangles FIM indentation.
-      # Drop once nixos-26.11 catches up.
-      (unstable.emacsPackagesFor config.programs.emacs.package).minuet
-      # nixos-26.05's snapshot predates the zig 0.16 port. Drop once 26.11
-      # catches up.
+      # nixos-26.11 has 0.59.0; unstable is at 0.67.0.
       (unstable.emacsPackagesFor config.programs.emacs.package).ghostel
     ];
   };

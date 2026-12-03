@@ -3,7 +3,7 @@
 with pkgs; [
   # CLI tools
   # aspellWithDicts wraps the binary so it can find its dictionaries
-  (aspellWithDicts (d: [ d.en d.en-computers ]))
+  (aspellWithDicts (d: [ d.en ]))
   btop
   choose
   fastfetch

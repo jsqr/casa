@@ -2,8 +2,8 @@
 # scripts/ask.py asks for with --local, and two Qwen3 embedders.
 #
 # Keys are long llama-server flags without the dashes. Nothing here may be
-# newer than b9190 (nixos-26.05), which melpomene and thalia run — kalliope
-# is on v0.3.0 and would accept more.
+# newer than the nixos-26.11 llama-cpp, which melpomene and thalia run;
+# kalliope runs the nixpkgs-unstable Vulkan build.
 #
 # Hosts merge these with their own presets — see hosts/*/configuration.nix
 # and home/thalia.nix.

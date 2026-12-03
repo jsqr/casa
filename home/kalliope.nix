@@ -113,7 +113,7 @@ in
 
   home.packages = [
     unstable.claude-code
-    unstable.julia-mono
+    pkgs.julia-mono
     unstable.darktable
     unstable.gimp
     inputs.negpy.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -124,9 +124,8 @@ in
     pkgs.playerctl
     pkgs.proton-pass
     # Stable, not unstable: a Zotero major version migrates zotero.sqlite in
-    # place, and generation rollback does not undo that. From nixpkgs-zotero;
-    # see flake.nix.
-    inputs.nixpkgs-zotero.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zotero
+    # place, and generation rollback does not undo that.
+    pkgs.zotero
     pkgs.qobuz-player
     # GNOME Document Scanner; talks to the M426fdw over eSCL via sane-airscan.
     pkgs.simple-scan
