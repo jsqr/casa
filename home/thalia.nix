@@ -33,7 +33,7 @@ in
         "--models-preset"
         "${llamaPresets}"
         "--models-max"
-        "3"
+        "4"
       ];
       EnvironmentVariables.LLAMA_CACHE =
         "${config.home.homeDirectory}/Library/Caches/llama.cpp";

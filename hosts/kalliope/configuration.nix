@@ -183,13 +183,13 @@ in
   services.llama-cpp = {
     enable = true;
 
-    # Router LRU cap, as on melpomene: 3 of the 4 presets, so both embedders
-    # and one chat model fit. No -ngl: --fit sizes offload to the Vulkan
-    # heap, which is shared system RAM here.
-    settings.models-max = 3;
+    # Router LRU cap, as on melpomene: 4 of the 5 presets, so both embedders,
+    # one chat model and Lightning fit. No -ngl: --fit sizes offload to the
+    # Vulkan heap, which is shared system RAM here.
+    settings.models-max = 4;
 
-    # Preset keys are long CLI flags minus the dashes. E4B and the two Qwen3
-    # embedders are in lib/llama-presets.nix; the 12B is local.
+    # Preset keys are long CLI flags minus the dashes. E4B, Lightning and the
+    # two Qwen3 embedders are in lib/llama-presets.nix; the 12B is local.
     settings.models-preset = pkgs.writeText "llama-models.ini" (lib.generators.toINI { } ((import ../../lib/llama-presets.nix) // {
       "gemma-4-12B" = {
         hf-repo = "unsloth/gemma-4-12B-it-qat-GGUF";

@@ -187,12 +187,12 @@ in
   services.llama-cpp = {
     enable = true;
 
-    # Router LRU cap. 4 of the 5 presets: both embedders plus two chat
-    # models. Everything but the 0.6B embedder releases its weights on
-    # sleep-idle-seconds, so this is not 4 models' worth of resident RAM.
-    settings.models-max = 4;
+    # Router LRU cap. 5 of the 6 presets: both embedders, Lightning and two
+    # chat models. Everything but the 0.6B embedder releases its weights on
+    # sleep-idle-seconds, so this is not 5 models' worth of resident RAM.
+    settings.models-max = 5;
 
-    # E4B (for ask --local) and the two Qwen3 embedders are in
+    # E4B (for ask --local), Lightning and the two Qwen3 embedders are in
     # lib/llama-presets.nix. The two below are this host's own.
     settings.models-preset = pkgs.writeText "llama-models.ini" (lib.generators.toINI { } ((import ../../lib/llama-presets.nix) // {
       # MoE chat models; 3-4B params are active per token

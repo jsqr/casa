@@ -1,5 +1,6 @@
 # llama-server model presets shared by every host: the chat model
-# scripts/ask.py asks for with --local, and two Qwen3 embedders.
+# scripts/ask.py asks for with --local, a decision model, and two Qwen3
+# embedders.
 #
 # Keys are long llama-server flags without the dashes. Nothing here may be
 # newer than the nixos-26.11 llama-cpp, which melpomene and thalia run;
@@ -15,6 +16,19 @@
     alias = "unsloth/gemma-4-E4B-it";
     jinja = "on";
     ctx-size = "8192";
+    sleep-idle-seconds = "600";
+  };
+
+  # Decision model: answers POST /v1/systemone with per-option
+  # probabilities, not chat. One-way under llama.cpp, so no calibration
+  # head. The :Q8_0 tag also pulls the image projector (0.67 GB).
+  "h2o-lightning-4b" = {
+    hf-repo = "h2oai/h2o-lightning-4b-gguf:Q8_0";
+    alias = "h2oai/h2o-lightning-4b";
+    ctx-size = "40960";
+    parallel = "1";
+    kv-unified = "false";
+    image-max-tokens = "1600";
     sleep-idle-seconds = "600";
   };
 
