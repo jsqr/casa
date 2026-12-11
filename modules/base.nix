@@ -83,6 +83,12 @@
     };
   };
 
+  # nixos-upgrade on melpomene and polyhymnia runs as root and fetches the
+  # private ashokan input with a per-host GitHub deploy key at
+  # /root/.ssh/id_ed25519; root has no interactive known_hosts to rely on.
+  programs.ssh.knownHosts."github.com".publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
+
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "client";
