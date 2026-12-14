@@ -3,11 +3,11 @@
     "ashokan": {
       "flake": false,
       "locked": {
-        "lastModified": 1797184345,
-        "narHash": "sha256-HyDIHYEahIO4eqnPQMuK6XxIwND85gzfD6Ts3VNNy9U=",
+        "lastModified": 1797262938,
+        "narHash": "sha256-t4qY3NIo8QEZOvSjjCUbCi0Vl6/7m1XaWl9YwFnhOjY=",
         "ref": "main",
-        "rev": "86b0c003d8e367c7c5f00bee8ba9867cd576dac5",
-        "revCount": 107,
+        "rev": "0dc4d40d2afd0e1ee625b76eb677857528bcb7fb",
+        "revCount": 108,
         "type": "git",
         "url": "ssh://git@github.com/jsqr/ashokan.git"
       },
