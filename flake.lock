@@ -3,11 +3,11 @@
     "ashokan": {
       "flake": false,
       "locked": {
-        "lastModified": 1797183308,
-        "narHash": "sha256-cJcg0p2Rj0zB6f6uTB2dYA+FJP57S9ucyAkJftp/kxY=",
+        "lastModified": 1797184345,
+        "narHash": "sha256-HyDIHYEahIO4eqnPQMuK6XxIwND85gzfD6Ts3VNNy9U=",
         "ref": "main",
-        "rev": "b6346b13ef588ed9c5dd9fa48cf859bb59f2e84d",
-        "revCount": 106,
+        "rev": "86b0c003d8e367c7c5f00bee8ba9867cd576dac5",
+        "revCount": 107,
         "type": "git",
         "url": "ssh://git@github.com/jsqr/ashokan.git"
       },
@@ -110,11 +110,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796554698,
-        "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
+        "lastModified": 1797180189,
+        "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
+        "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
         "type": "github"
       },
       "original": {
