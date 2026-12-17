@@ -45,6 +45,9 @@
     script = ''
       set -euo pipefail
       mkdir -p /data/tls
+      # At boot tailscaled starts before it is connected. The limit keeps
+      # postgres, which starts after this unit, from waiting long.
+      tailscale wait --timeout=30s
       tailscale cert --cert-file /data/tls/melpomene.crt --key-file /data/tls/melpomene.key \
         melpomene.xantu-ghost.ts.net
       chown -R postgres:postgres /data/tls
