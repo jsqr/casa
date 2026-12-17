@@ -24,10 +24,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # The ashokan MCP server on melpomene is built from the ashokan repo's
-    # uv.lock: uv2nix turns the lock into a python package set, and
-    # build-system-pkgs supplies the build backends (hatchling here).
-    # See hosts/melpomene/ashokan-mcp.nix.
+    # uv2nix and its companions build python packages from a uv.lock;
+    # negpy below follows them.
     pyproject-nix = {
       url = "github:pyproject-nix/pyproject.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -43,18 +41,11 @@
       inputs.uv2nix.follows = "uv2nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # The repo is private, so this is fetched over ssh as jj; the nightly
-    # lock bump on melpomene runs as jj too, and the root build reuses what
-    # that put in the store.
-    ashokan = {
-      url = "git+ssh://git@github.com/jsqr/ashokan.git?ref=main";
-      flake = false;
-    };
-    # groundloop.law site files, served as caddy's document root on
-    # polyhymnia.
+    # The groundloop.law site and the services behind it, a NixOS module
+    # per host, from a private repo (docs/groundloop.md).
     groundloop = {
       url = "github:jsqr/groundloop.law";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Not in nixpkgs; Linux only.

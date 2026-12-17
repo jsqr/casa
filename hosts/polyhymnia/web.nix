@@ -1,19 +1,13 @@
+# Caddy on polyhymnia. The sites it serves come from the groundloop
+# input's module.
 { inputs, ... }:
 
-let
-  domain = "groundloop.law";
-in
 {
+  imports = [ inputs.groundloop.nixosModules.polyhymnia ];
+
   services.caddy = {
     enable = true;
     email = "jj@jsqr.org";
-    virtualHosts.${domain}.extraConfig = ''
-      root * ${inputs.groundloop}
-      file_server
-    '';
-    virtualHosts."www.${domain}".extraConfig = ''
-      redir https://${domain}{uri} permanent
-    '';
   };
 
   # UDP 443 is HTTP/3.

@@ -1,11 +1,6 @@
 # For casa/hosts/melpomene/configuration.nix: postgres terminates TLS with
 # the node's Tailscale certificate, so a client on the tailnet verifies it
-# against the public CAs (sslmode=verify-full). The MCP server on this
-# host reads over the socket instead (ashokan-mcp.nix).
-#
-# After the rebuild, once:
-#     ashokan db init          # creates ashokan_reader
-#     psql -d ashokan -c "ALTER ROLE ashokan_reader PASSWORD '...'"
+# against the public CAs (sslmode=verify-full).
 { config, lib, pkgs, ... }:
 {
   services.postgresql = {
@@ -17,16 +12,10 @@
       ssl_min_protocol_version = "TLSv1.3";
     };
 
-    # The reader role reaches one database: over the socket by peer
-    # identity for the MCP service on this host (ashokan-mcp.nix maps its
-    # user), over TLS with a password from the tailnet for the servers run
-    # on kalliope, and is rejected everywhere else. The existing lines
-    # stay for jj.
+    # jj's access. A module that adds lines for its own roles sets them at
+    # this priority with mkBefore, so they match first.
     authentication = lib.mkOverride 10 ''
       # TYPE     DATABASE  USER            ADDRESS         METHOD
-      local      ashokan   ashokan_reader                  peer map=mcpmap
-      hostssl    ashokan   ashokan_reader  100.64.0.0/10   scram-sha-256
-      host       all       ashokan_reader  all             reject
       local      all       all                             peer map=jjmap
       host       all       all             127.0.0.1/32    scram-sha-256
       host       all       all             ::1/128         scram-sha-256

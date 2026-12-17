@@ -21,7 +21,7 @@ in
     ./hardware-configuration.nix
     ../../modules/common.nix
     ./postgres-tls.nix
-    ./ashokan-mcp.nix
+    inputs.groundloop.nixosModules.melpomene
   ];
 
   system.stateVersion = "25.11";
@@ -36,7 +36,9 @@ in
   };
 
   # Bump the flake lock as jj: first sync with origin (ff-only;
-  # don't start a rebase), then update every input and commit.
+  # don't start a rebase), then update every input and commit. An input's
+  # own inputs keep the pins of its lock file through a full update;
+  # naming groundloop/ashokan moves that one to its newest commit.
   #
   # The push is ExecStartPost so an unreachable origin can't abort before
   # the rebuild; a lock that fails to build never reaches the origin.
@@ -45,6 +47,7 @@ in
       ${pkgs.git}/bin/git fetch origin
       ${pkgs.git}/bin/git merge --ff-only @{u}
       ${config.nix.package}/bin/nix flake update --commit-lock-file
+      ${config.nix.package}/bin/nix flake update groundloop/ashokan --commit-lock-file
     '';
     ExecStartPost = casaGit "casa-lock-push" ''
       ${pkgs.git}/bin/git push origin main

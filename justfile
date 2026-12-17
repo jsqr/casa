@@ -34,9 +34,11 @@ polyhymnia:
 thalia:
     @just _host aarch64-darwin homeConfigurations.thalia.activationPackage
 
-# Pick up the latest groundloop.law push now instead of at the nightly lock bump
+# Pick up the latest groundloop.law and ashokan pushes now instead of at the
+# nightly lock bump. Updating groundloop alone would reset groundloop/ashokan
+# to the pin in groundloop.law's own lock.
 groundloop:
-    nix flake update groundloop
+    nix flake update groundloop groundloop/ashokan
 
 # Build a flake output on its own platform, evaluate it on any other
 _host system output:

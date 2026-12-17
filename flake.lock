@@ -5,16 +5,15 @@
       "locked": {
         "lastModified": 1797388824,
         "narHash": "sha256-8ZL9ilaj7eiHcn25WKuxZhelZH6qbpPuaYum9qeS+H0=",
-        "ref": "main",
+        "owner": "jsqr",
+        "repo": "ashokan",
         "rev": "be3403386585ee02a5651cdbc45442834ceb4ce7",
-        "revCount": 113,
-        "type": "git",
-        "url": "ssh://git@github.com/jsqr/ashokan.git"
+        "type": "github"
       },
       "original": {
-        "ref": "main",
-        "type": "git",
-        "url": "ssh://git@github.com/jsqr/ashokan.git"
+        "owner": "jsqr",
+        "repo": "ashokan",
+        "type": "github"
       }
     },
     "disko": {
@@ -38,13 +37,21 @@
       }
     },
     "groundloop": {
-      "flake": false,
+      "inputs": {
+        "ashokan": "ashokan",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
+        "uv2nix": "uv2nix"
+      },
       "locked": {
-        "lastModified": 1791943720,
-        "narHash": "sha256-IgrvECrVYgZwknlRjqSSbS5LUo/HY8Ysf7Q5svVRsO0=",
+        "lastModified": 1797480425,
+        "narHash": "sha256-RMYQ9fDiNH7nhiIYW7A+jfu+LA7tQOMwhyh/K3ht1tY=",
         "owner": "jsqr",
         "repo": "groundloop.law",
-        "rev": "07e323f628ceee23ce26b90ce8d74bbc4b108ef8",
+        "rev": "1f82140fac499df224f066b04abe6c93281c11f4",
         "type": "github"
       },
       "original": {
@@ -190,6 +197,35 @@
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
+          "groundloop",
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "groundloop",
+          "pyproject-nix"
+        ],
+        "uv2nix": [
+          "groundloop",
+          "uv2nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794012432,
+        "narHash": "sha256-zBKFTg7tEGApNt+CEKI5+WNNomD5MZqYNBr+r6/Bmdg=",
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "rev": "bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "type": "github"
+      }
+    },
+    "pyproject-build-systems_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs"
         ],
         "pyproject-nix": [
@@ -216,6 +252,27 @@
     "pyproject-nix": {
       "inputs": {
         "nixpkgs": [
+          "groundloop",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793820880,
+        "narHash": "sha256-NUMabnvaL/0Ah9WM9pBMXEp+dQjMSYjezZ/fNjXouLQ=",
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "rev": "d43f0e74444c1f266c640fc49ce6ce6fb69d33c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "type": "github"
+      }
+    },
+    "pyproject-nix_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs"
         ]
       },
@@ -235,7 +292,6 @@
     },
     "root": {
       "inputs": {
-        "ashokan": "ashokan",
         "disko": "disko",
         "groundloop": "groundloop",
         "home-manager": "home-manager",
@@ -244,12 +300,37 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "pyproject-build-systems": "pyproject-build-systems",
-        "pyproject-nix": "pyproject-nix",
-        "uv2nix": "uv2nix"
+        "pyproject-build-systems": "pyproject-build-systems_2",
+        "pyproject-nix": "pyproject-nix_2",
+        "uv2nix": "uv2nix_2"
       }
     },
     "uv2nix": {
+      "inputs": {
+        "nixpkgs": [
+          "groundloop",
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "groundloop",
+          "pyproject-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793272761,
+        "narHash": "sha256-3CE1CEwprYlHRlRVkXDkhqec0jjF9Cti7tdk8vVDsCM=",
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
+        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "uv2nix_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
