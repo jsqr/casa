@@ -61,8 +61,8 @@ if [[ "$PLATFORM" == darwin ]]; then
       && home-manager switch --flake "$FLAKE#$HOST"
   }
 else
-    # `just switch`, not nixos-rebuild directly: that recipe has a check for
-    # when the new fstab differs
+  # `just switch`, not nixos-rebuild directly: that recipe has a check for
+  # when the new fstab differs.
   # The switch can restart wpa_supplicant; Wi-Fi takes ~10s to come back,
   # longer than uv's retries last.
   build_step() {

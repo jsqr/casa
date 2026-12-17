@@ -1,10 +1,6 @@
-{ config, pkgs, lib, inputs, ... }:
+{ config, pkgs, lib, inputs, unstable, ... }:
 
 let
-  unstable = import inputs.nixpkgs-unstable {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    config.allowUnfree = true;
-  };
   k = import ../lib/kanagawa;
   # foot wants RRGGBB with no prefix; the palette stores #RRGGBB.
   hex = lib.removePrefix "#";
@@ -102,11 +98,8 @@ in
     ./shells
   ];
 
-  home.username = "jj";
-  home.homeDirectory = "/home/jj";
-
-  # home.stateVersion is inherited from common.nix at 24.11, so all three
-  # hosts get the same home-manager defaults.
+  # home.stateVersion, username and homeDirectory are inherited from
+  # common.nix, so all hosts get the same home-manager defaults.
   #
   # No targets.genericLinux.enable; melpomene sets it, but it has no effect
   # under the home-manager NixOS module.
@@ -243,24 +236,12 @@ in
     tray = "auto"; # icon only while a device is present
   };
 
-  # thalia sets package = null because ghostty comes from Homebrew there.
-  # Settings otherwise match.
-  programs.ghostty = {
-    enable = true;
-    settings = {
-      # theme (a light:/dark: pair) and the two theme files come from
-      # home/common.nix, shared with thalia.
-      font-family = [ "JuliaMono" "FiraCode Nerd Font Mono" ];
-      font-feature = [ "ss01" "zero" ];
-      keybind = "shift+enter=text:\\x1b\\r";
-      shell-integration-features = "ssh-env,ssh-terminfo";
-      clipboard-write = "allow";
-      term = "xterm-256color";
-    };
-  };
+  # Settings come from home/common.nix, shared with thalia, which also sets
+  # package = null because ghostty comes from Homebrew there.
+  programs.ghostty.enable = true;
 
   # foot alongside ghostty: Mod+T spawns footclient, Mod+Shift+T ghostty.
-  # See home/niri.nix. Settings mirror the ghostty block above.
+  # See home/niri.nix. Settings mirror the ghostty settings in common.nix.
   programs.foot = {
     enable = true;
     server.enable = true;
@@ -302,11 +283,5 @@ in
       enable = true;
       hosts = [ "https://github.com" ];
     };
-  };
-
-  # NixOS-only; reads /run/current-system and systemctl. Same as melpomene.
-  home.file."bin/status" = {
-    source = ../scripts/status.sh;
-    executable = true;
   };
 }

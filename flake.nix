@@ -1,5 +1,5 @@
 {
-  description = "jsqr/casa - NixOS (melpomene, kalliope) + Home Manager (thalia)";
+  description = "jsqr/casa - NixOS (melpomene, kalliope, polyhymnia) + Home Manager (thalia)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";

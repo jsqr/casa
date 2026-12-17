@@ -9,7 +9,7 @@
 ;;; - Programming modes (Python, Julia, Rust, Zig, Haskell, YAML, ...)
 ;;; - LSP via eglot (built-in) with Flymake diagnostics
 ;;; - FIM code completion (minuet, codestral)
-;;; - UI improvements and themes (doom-one)
+;;; - UI improvements and themes (kanagawa)
 ;;;
 ;;; Requirements:
 ;;; - Emacs 30+ (for eglot and treesitter modes)
@@ -282,7 +282,6 @@
 
 ;; Denote
 (use-package denote
-  :ensure t
   :hook (dired-mode . denote-dired-mode)
   :bind
   (("C-c n n" . denote)
@@ -374,7 +373,7 @@
   :config
   (setq completion-styles '(orderless basic)))
 
-;; Route in-buffer completeion through minibuffer
+;; Route in-buffer completion through minibuffer
 (setq completion-in-region-function
       (lambda (&rest args)
 	(apply (if vertico-mode
@@ -395,7 +394,6 @@
 
 ;; In-buffer annotations BUG some kind of version issue causing trouble
 ;; (use-package marginalia
-;;   :ensure t
 ;;   :config (marginalia-mode))
 
 (defun jj/set-gui-font (&optional frame)

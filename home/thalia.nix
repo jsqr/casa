@@ -1,8 +1,6 @@
-{ config, pkgs, lib, inputs, ... }:
+{ config, pkgs, lib, unstable, ... }:
 
 let
-  unstable = import inputs.nixpkgs-unstable { inherit (pkgs.stdenv.hostPlatform) system; config.allowUnfree = true; };
-
   # The NixOS hosts get this INI from services.llama-cpp; there is no
   # home-manager module, so render it with the same generator.
   llamaPresets = pkgs.writeText "llama-models.ini"
@@ -11,7 +9,7 @@ in
 {
   imports = [ ./common.nix ];
 
-  home.username = "jj";
+  # username comes from common.nix; this host is the mac.
   home.homeDirectory = "/Users/jj";
 
   home.packages = [ unstable.claude-code pkgs.postgresql_18 pkgs.julia-mono ];
@@ -44,21 +42,11 @@ in
     };
   };
 
+  # Settings come from home/common.nix, shared with kalliope; the binary is
+  # Homebrew's, not Nix's.
   programs.ghostty = {
     enable = true;
     package = null;
-    settings = {
-      # theme (a light:/dark: pair, which ghostty resolves against the macOS
-      # appearance) and the two theme files come from home/common.nix.
-      # JuliaMono has no Nerd glyphs; Fira Code (brew cask) is the fallback
-      font-family = [ "JuliaMono" "FiraCode Nerd Font Mono" ];
-      # ss01 = single-story g, zero = slashed zero
-      font-feature = [ "ss01" "zero" ];
-      keybind = "shift+enter=text:\\x1b\\r";
-      shell-integration-features = "ssh-env,ssh-terminfo";
-      clipboard-write = "allow";
-      term = "xterm-256color";
-    };
   };
 
   # macOS has no Noctalia to hang the theme switch off. dark-mode-notify

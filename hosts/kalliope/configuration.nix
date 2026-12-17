@@ -18,7 +18,7 @@ in
   networking.hostName = "kalliope";
   networking.domain = "jsqr.org";
 
-  # kalliope is a laptop, so sshd shouln't pick up the phone on random networks
+  # kalliope is a laptop, so sshd shouldn't pick up the phone on random networks
   services.openssh.openFirewall = false;
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
 

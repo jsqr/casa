@@ -46,7 +46,15 @@
     description = "Johnathan Jenkins";
     extraGroups = [ "wheel" ];
     shell = pkgs.zsh;
-    hashedPassword = "$y$j9T$nPiBiBD0ZfpoRilU3WmdT.$22dY3dwc4gsFtsdeYPYpVYsFLddHSzoozdbxsXtni48"; # mkpasswd -m yescrypt
+    # Read at each activation from a root-only file, so the hash stays out of
+    # this public repo and out of the nix store. Provision on every host
+    # before switching; a missing file only warns and leaves the account
+    # passwordless (ssh keys still work):
+    #   sudo sh -c 'mkpasswd -m yescrypt > /etc/nix/jj-passwd'
+    #   sudo chmod 600 /etc/nix/jj-passwd
+    # The file holds exactly one line. Rotate the login password at the same
+    # time -- the previous hash remains in this repo's git history.
+    hashedPasswordFile = "/etc/nix/jj-passwd";
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMEx4/uo8PypcHv61UXAmevG4PQyl8nJFaMNCEpnTfgd jj@jsqr.org"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPb1qa4XbT57XCJeCKLrJ/jONoa0n8JECayRt7Ci/Di+ jj@melpomene"

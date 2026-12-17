@@ -1,8 +1,6 @@
-{ config, pkgs, lib, inputs, ... }:
+{ pkgs, lib, unstable, ... }:
 
 let
-  unfreePkgs = import inputs.nixpkgs-unstable { inherit (pkgs.stdenv.hostPlatform) system; config.allowUnfree = true; };
-
   # Imperative toolchain managers (rustup, uv) manage their own state under $HOME.
   # system.autoUpgrade only bumps the rustup/uv binaries. On thalia these are
   # refreshed interactively by scripts/update.sh; melpomene is headless and
@@ -19,19 +17,9 @@ in
 {
   imports = [ ./common.nix ];
 
-  home.username = "jj";
-  home.homeDirectory = "/home/jj";
-
   targets.genericLinux.enable = true;
 
-  home.packages = [ unfreePkgs.claude-code ];
-
-  # NixOS-only (reads /run/current-system, systemctl), so wired here
-  # rather than in common.nix alongside the other bin/ scripts.
-  home.file."bin/status" = {
-    source = ../scripts/status.sh;
-    executable = true;
-  };
+  home.packages = [ unstable.claude-code ];
 
   systemd.user.services.toolchain-update = {
     Unit.Description = "Update imperative toolchain managers (rustup, uv tools)";

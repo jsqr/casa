@@ -333,7 +333,15 @@ in
     inputs.nix-index-database.homeModules.nix-index
   ];
 
+  # Host files that import this module take `unstable` as a module argument
+  # instead of re-importing nixpkgs-unstable in their own let.
+  _module.args.unstable = unstable;
+
   home.stateVersion = "24.11";
+
+  # Every host is user jj; thalia overrides homeDirectory.
+  home.username = lib.mkDefault "jj";
+  home.homeDirectory = lib.mkDefault "/home/jj";
 
   home.packages = import ../packages.nix { inherit pkgs unstable; };
 
@@ -347,7 +355,7 @@ in
     "$HOME/.local/bin"
     "$HOME/.npm-global/bin"
   ];
-  
+
   programs.home-manager.enable = true;
   programs.direnv.enable = true;
   programs.direnv.nix-direnv.enable = true;
@@ -549,7 +557,7 @@ in
   home.file.".julia/config/startup.jl".text = juliaStartup;
   home.file.".emacs.d/tree-sitter".source = "${emacsTreesitGrammars}/lib";
 
-  # Launch terminal Emacs with TERM=tmux-direct so doom-gruvbox renders in real
+  # Launch terminal Emacs with TERM=tmux-direct so kanagawa renders in real
   # 24-bit color. tmux's default-terminal stays tmux-256color (keeps the shell's
   # indexed palette correct); tmux forwards the 24-bit Emacs emits out to Ghostty
   # via terminal-features RGB (see programs.tmux). Scoping the direct-color TERM
@@ -582,6 +590,12 @@ in
     source = ../scripts/ask.py;
     executable = true;
   };
+  # NixOS-only in practice (reads /run/current-system and systemctl); the
+  # isLinux guard keeps it off thalia.
+  home.file."bin/status" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    source = ../scripts/status.sh;
+    executable = true;
+  };
   home.file."bin/vibe" = vibeWrapper "vibe";
   home.file."bin/vibe-acp" = vibeWrapper "vibe-acp";
   home.file."bin/vibe-app-server" = vibeWrapper "vibe-app-server";
@@ -608,8 +622,20 @@ in
   };
 
   # Set here rather than per host so kalliope and thalia cannot drift; the
-  # module is inert on melpomene, which does not enable ghostty.
-  programs.ghostty.settings.theme = "light:kanagawa-lotus,dark:kanagawa-dragon";
+  # module is inert on melpomene and polyhymnia, which do not enable ghostty.
+  # thalia additionally sets package = null (Homebrew provides the binary).
+  programs.ghostty.settings = {
+    # A light:/dark: pair; ghostty resolves it against the OS appearance.
+    theme = "light:kanagawa-lotus,dark:kanagawa-dragon";
+    # JuliaMono carries no Nerd Font glyphs; Fira Code is the fallback.
+    font-family = [ "JuliaMono" "FiraCode Nerd Font Mono" ];
+    # ss01 = single-story g, zero = slashed zero
+    font-feature = [ "ss01" "zero" ];
+    keybind = "shift+enter=text:\\x1b\\r";
+    shell-integration-features = "ssh-env,ssh-terminfo";
+    clipboard-write = "allow";
+    term = "xterm-256color";
+  };
 
   # Not on the default load-path, so dotfiles/emacs adds this directory.
   home.file.".emacs.d/casa/casa-kanagawa.el".source = emacsKanagawa;
