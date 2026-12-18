@@ -511,7 +511,7 @@ in
       # and shows the banner once.
       if [[ -o interactive && -t 1 && $TERM != dumb && -z $FASTFETCH_SHOWN ]]; then
         export FASTFETCH_SHOWN=1
-        fastfetch --logo NixOS_small
+        fastfetch --logo NixOS2
         echo
         fortune
         echo
