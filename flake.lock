@@ -3,11 +3,11 @@
     "ashokan": {
       "flake": false,
       "locked": {
-        "lastModified": 1797608861,
-        "narHash": "sha256-bU5GdV1rKInG+8084S5/q8sbrbgwSYWoYQVoXOlx+FM=",
+        "lastModified": 1797619691,
+        "narHash": "sha256-JyQAF1ET4Pb0iRYhT1ex800bxxbQq312qyqRKE3zy5Q=",
         "owner": "jsqr",
         "repo": "ashokan",
-        "rev": "6a9e37e41175a2247bb558945c8b33931e6a60fd",
+        "rev": "c90ac2dcc6c2a9b3b8945269384fbcdf9836107c",
         "type": "github"
       },
       "original": {
@@ -47,11 +47,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797608954,
-        "narHash": "sha256-u3StQTDoJp61OrnMprmPZ4YrPNkf/Dd4PUljCI17xbQ=",
+        "lastModified": 1797619861,
+        "narHash": "sha256-r4EpgpCVDWvLcXAXjqipH5YtM9QYuy3AXdxYAgTYdLc=",
         "owner": "jsqr",
         "repo": "groundloop.law",
-        "rev": "a7be4a19be9c8fee5d377e40bb61265c8c55f624",
+        "rev": "990192bbd5c99c7a1daf2de0001c5f3eee542757",
         "type": "github"
       },
       "original": {
