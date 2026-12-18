@@ -11,19 +11,6 @@ let
   yamlFormat = pkgs.formats.yaml { };
   tomlFormat = pkgs.formats.toml { };
 
-  # Vibe is installed with `uv tool install mistral-vibe` into ~/.local/bin,
-  # which comes after ~/bin on PATH. It bills a MISTRAL_API_KEY found in the
-  # environment (exported by ~/.secrets for pi) ahead of the Vibe plan key in
-  # the keyring, so the wrappers hide it.
-  vibeWrapper = name: {
-    text = ''
-      #!/bin/sh
-      unset MISTRAL_API_KEY
-      exec "$HOME/.local/bin/${name}" "$@"
-    '';
-    executable = true;
-  };
-
   roleStrings = lib.filterAttrs (_: v: lib.isString v);
 
   # Two formats can't reference a palette: bat's tmTheme and Julia's startup.jl.
@@ -378,12 +365,6 @@ in
     };
   };
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 14d";
-  };
-
   # No `colors`: that bakes one palette into FZF_DEFAULT_OPTS at login.
   # Ctrl-R belongs to atuin, which is sourced after fzf.
   programs.fzf.enable = true;
@@ -601,9 +582,6 @@ in
     source = ../scripts/status.sh;
     executable = true;
   };
-  home.file."bin/vibe" = vibeWrapper "vibe";
-  home.file."bin/vibe-acp" = vibeWrapper "vibe-acp";
-  home.file."bin/vibe-app-server" = vibeWrapper "vibe-app-server";
 
   xdg.configFile = {
     "zsh/themes/jsqr.zsh-theme".source = ../dotfiles/zsh/themes/jsqr.zsh-theme;

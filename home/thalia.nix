@@ -14,6 +14,14 @@ in
 
   home.packages = [ unstable.claude-code pkgs.postgresql_18 pkgs.julia-mono ];
 
+  # Sole GC on this host: Darwin has no NixOS module, so the weekly
+  # system timer in modules/base.nix does not work here.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
   programs.gh.enable = true;
 
   # llama-server in router mode, matching the two NixOS hosts: same model
