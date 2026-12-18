@@ -35,6 +35,7 @@ with pkgs; [
   ruff
   rustlings
   sd
+  telescope
   tealdeer
   tomlq
   typst
