@@ -501,12 +501,17 @@ in
         ZSH_HIGHLIGHT_HIGHLIGHTERS=()
       fi
 
-      # fastfetch banner on shell start. Restrict to interactive shells with a
-      # real terminal: skip non-interactive use (scripts, ssh commands), non-tty
-      # stdout (pipes, command substitution), and dumb terminals such as
-      # M-x shell / TRAMP where the escape sequences would be garbage.
-      if [[ -o interactive && -t 1 && $TERM != dumb ]]; then
-        fastfetch
+      # fastfetch banner on the first shell of a session. Restrict to
+      # interactive shells with a real terminal: skip non-interactive use
+      # (scripts, ssh commands), non-tty stdout (pipes, command substitution),
+      # and dumb terminals such as M-x shell / TRAMP where the escape
+      # sequences would be garbage. FASTFETCH_SHOWN is exported so tmux panes,
+      # subshells, and other children of the first shell stay quiet; each
+      # fresh SSH session or terminal window starts with a clean environment
+      # and shows the banner once.
+      if [[ -o interactive && -t 1 && $TERM != dumb && -z $FASTFETCH_SHOWN ]]; then
+        export FASTFETCH_SHOWN=1
+        fastfetch --logo NixOS_small
         echo
         fortune
         echo
