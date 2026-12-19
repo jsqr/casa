@@ -3,11 +3,11 @@
     "ashokan": {
       "flake": false,
       "locked": {
-        "lastModified": 1797619691,
-        "narHash": "sha256-JyQAF1ET4Pb0iRYhT1ex800bxxbQq312qyqRKE3zy5Q=",
+        "lastModified": 1797388824,
+        "narHash": "sha256-8ZL9ilaj7eiHcn25WKuxZhelZH6qbpPuaYum9qeS+H0=",
         "owner": "jsqr",
         "repo": "ashokan",
-        "rev": "c90ac2dcc6c2a9b3b8945269384fbcdf9836107c",
+        "rev": "be3403386585ee02a5651cdbc45442834ceb4ce7",
         "type": "github"
       },
       "original": {
@@ -67,11 +67,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797499535,
-        "narHash": "sha256-OOuIG3z2opCga47+/GvUKIxi47Xdslk0OCxGDE6A5ng=",
+        "lastModified": 1797631148,
+        "narHash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "51bc9304396d3db61783985de641b2b02ab02ff0",
+        "rev": "5d530c2d34fbaeb586fa426147423f66966a2048",
         "type": "github"
       },
       "original": {
