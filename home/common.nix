@@ -303,15 +303,22 @@ let
         tree-sitter-typst
         tree-sitter-haskell
       ]);
-      # zig-ts-mode requires the tree-sitter-grammars zig grammar, not the one
-      # in treesit-grammars.
-      zig = pkgs.tree-sitter-grammars.tree-sitter-zig;
+      # zig/yaml/toml are not in emacsPackages.treesit-grammars; source them
+      # from pkgs.tree-sitter-grammars (/parser = compiled parser). lang
+      # forms the libtree-sitter-LANG.so name.
+      extra = with pkgs.tree-sitter-grammars; [
+        { pkg = tree-sitter-zig;  lang = "zig"; }
+        { pkg = tree-sitter-yaml; lang = "yaml"; }
+        { pkg = tree-sitter-toml; lang = "toml"; }
+      ];
       dylib = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
     in
     pkgs.runCommand "emacs-treesit-grammars" { } ''
       mkdir -p $out/lib
       ln -s ${base}/lib/* $out/lib/
-      ln -s ${zig}/parser $out/lib/libtree-sitter-zig${dylib}
+      ${lib.concatMapStringsSep "\n"
+        (g: "ln -s ${g.pkg}/parser $out/lib/libtree-sitter-${g.lang}${dylib}")
+        extra}
     '';
 in
 {
@@ -423,8 +430,6 @@ in
       zig-ts-mode
       haskell-mode
       haskell-ts-mode
-      yaml-mode
-      toml-mode
       markdown-mode
       nix-mode
       auctex

@@ -129,12 +129,14 @@
 ;; Prefer tree-sitter major modes; grammars are provisioned via Nix into
 ;; ~/.emacs.d/tree-sitter (see home/common.nix). The *-ts-mode each map from
 ;; the classic mode that auto-mode-alist resolves to. Zig is handled by
-;; replacing zig-mode with zig-ts-mode outright.
-(dolist (m '((python-mode  . python-ts-mode)
-             (c-mode       . c-ts-mode)
-             (rust-mode    . rust-ts-mode)
-             (julia-mode   . julia-ts-mode)
-             (haskell-mode . haskell-ts-mode)))
+;; replacing zig-mode with zig-ts-mode outright. YAML needs no entry: core
+;; maps .ya?ml to yaml-ts-mode-maybe directly.
+(dolist (m '((python-mode    . python-ts-mode)
+             (c-mode         . c-ts-mode)
+             (rust-mode      . rust-ts-mode)
+             (julia-mode     . julia-ts-mode)
+             (haskell-mode   . haskell-ts-mode)
+             (conf-toml-mode . toml-ts-mode)))
   (add-to-list 'major-mode-remap-alist m))
 
 ;; LSP (built-in eglot)
@@ -223,12 +225,14 @@
 (setq c-ts-mode-indent-style 'k&r)
 (add-hook 'c-ts-mode-hook
           (lambda ()
-            (setq c-ts-mode-indent-offset 4)
+            ;; Emacs 31 rename (was c-ts-mode-indent-offset).
+            (setq c-ts-indent-offset 4)
             (setq indent-tabs-mode nil)))
 
-;; YAML/TOML
-(use-package yaml-mode)
-(use-package toml-mode)
+;; YAML/TOML -- core ts modes since 29; external packages dropped. .ya?ml ->
+;; yaml-ts-mode-maybe (core auto-mode-alist; fundamental-mode if no grammar).
+;; .toml -> conf-toml-mode, remapped to toml-ts-mode above. Grammars via Nix
+;; (pkgs.tree-sitter-grammars; treesit-grammars lacks yaml/toml).
 
 ;; Spell checking
 (setq ispell-program-name "aspell")
