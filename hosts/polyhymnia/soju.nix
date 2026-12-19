@@ -39,6 +39,15 @@ in
     Group = "soju";
   };
 
+  # sojudb (offline user/db management) is not on PATH — the module only
+  # wraps sojuctl. This wrapper injects the generated config the same way,
+  # so user creation is just: sudo -u soju sojudb create-user jsqr -admin
+  environment.systemPackages = [
+    (pkgs.writeShellScriptBin "sojudb" ''
+      exec ${config.services.soju.package}/bin/sojudb -config ${config.services.soju.configFile} "$@"
+    '')
+  ];
+
   # Listen is :6697 on all interfaces; the firewall gates it to the tailnet,
   # the same pattern as melpomene's postgres.
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 6697 ];
@@ -85,9 +94,7 @@ in
 
 # Deploy, after the first rebuild on polyhymnia:
 #   sudo systemctl stop soju
-#   cd /var/lib/soju
-#   sudo -u soju sojudb -config "$(systemctl cat soju | grep -o '/nix/store/[^ ]*\.conf' | head -1)" \
-#     create-user jsqr -admin        # prompts for the password
+#   sudo -u soju sojudb create-user jsqr -admin   # prompts for the password
 #   sudo systemctl start soju
 # then put the same password in ~/.config/halloy/soju-password on kalliope
 # (chmod 600) and in weechat's /secure store.
