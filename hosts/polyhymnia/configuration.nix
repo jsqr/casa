@@ -18,6 +18,7 @@ in
     ./disko.nix
     ../../modules/base.nix
     ./web.nix
+    ./soju.nix
   ];
 
   system.stateVersion = "26.05";

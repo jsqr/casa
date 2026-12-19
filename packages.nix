@@ -101,6 +101,7 @@ with pkgs; [
   typst
   yq
   uv
+  weechat
   xh
   zine-ssg
   # Language servers

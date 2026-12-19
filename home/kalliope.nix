@@ -77,6 +77,93 @@ let
   zathuraRc = c: lib.concatStringsSep "\n"
     (lib.mapAttrsToList (n: v: "set ${n}\t\"${toString v}\"") (zathuraOptions c));
 
+  # Halloy theme from the kanagawa role table, same roles as zathuraOptions.
+  # Plain color strings; halloy also accepts { color, font_style } tables.
+  # Only dragon is instantiated below; lotus is one line away if the theme
+  # switcher should ever drive halloy too.
+  halloyTheme = c: {
+    general = {
+      background = c.bg;
+      border = c.bgGutter;
+      horizontal_rule = c.bgGutter;
+      horizontal_rule_text = c.fgDim;
+      scrollbar = c.bgP2;
+      unread_indicator = c.synFun;
+      highlight_indicator = c.synNumber;
+    };
+    text = {
+      primary = c.fg;
+      secondary = c.fgDim;
+      tertiary = c.special;
+      success = c.diagOk;
+      error = c.diagError;
+      warning = c.diagWarning;
+      info = c.diagInfo;
+      debug = c.synComment;
+      trace = c.nontext;
+    };
+    buttons = {
+      primary = {
+        background = c.bgP1;
+        background_hover = c.bgP2;
+        background_selected = c.bgVisual;
+        background_selected_hover = c.bgSearch;
+        border_active = c.synFun;
+      };
+      secondary = {
+        background = c.bgM1;
+        background_hover = c.bgM2;
+        background_selected = c.bgVisual;
+        background_selected_hover = c.bgSearch;
+        border_active = c.synFun;
+      };
+    };
+    buffer = {
+      action = c.synSpecial1;
+      background = c.bg;
+      background_text_input = c.bgM1;
+      background_title_bar = c.bgDim;
+      border = c.bgGutter;
+      border_selected = c.synFun;
+      code = c.synConstant;
+      focus_border = c.synType;
+      focus_background = c.bgM3;
+      highlight = c.bgSearch;
+      nickname = c.synIdentifier;
+      nickname_offline = c.fgDim;
+      self_message = c.fg;
+      selection = c.bgVisual;
+      timestamp = c.special;
+      topic = c.synString;
+      url = c.synType;
+      backlog_rule = c.bgGutter;
+      backlog_rule_text = c.fgDim;
+      date_rule = c.bgGutter;
+      date_rule_text = c.fgDim;
+      server_messages.default = c.synComment;
+    };
+    # IRC formatting colors; the term palette has no brown, so brown borrows
+    # synConstant and orange borrows extended0.
+    formatting = {
+      white = c.term.white;
+      black = c.term.black;
+      blue = c.term.blue;
+      green = c.term.green;
+      red = c.term.red;
+      brown = c.synConstant;
+      magenta = c.term.magenta;
+      orange = c.term.extended0;
+      yellow = c.term.yellow;
+      lightgreen = c.term.brightGreen;
+      cyan = c.term.cyan;
+      lightcyan = c.term.brightCyan;
+      lightblue = c.term.brightBlue;
+      pink = c.term.brightMagenta;
+      grey = c.term.brightBlack;
+      lightgrey = c.term.white;
+    };
+  };
+
   # No include directive and no reload, so the mode picks a config dir at launch.
   # Already-open windows keep their colours.
   zathuraCasa = pkgs.writeShellApplication {
@@ -167,6 +254,30 @@ in
     type = "Application";
     mimeType = [ "application/pdf" ];
     noDisplay = true;
+  };
+
+  # IRC through the soju bouncer on polyhymnia (hosts/polyhymnia/soju.nix).
+  # One server entry covers every upstream network via soju's
+  # bouncer-networks extension; soju remembers joined channels, so no
+  # channel list is declared here. The password is deliberately absent from
+  # settings: the generated config.toml lives in the world-readable store,
+  # so sasl.plain.password_file points at a local file created at deploy time.
+  programs.halloy = {
+    enable = true;
+    settings = {
+      theme = "kanagawa-dragon";
+      servers.polyhymnia = {
+        nickname = "jsqr";
+        server = "polyhymnia.xantu-ghost.ts.net";
+        port = 6697;
+        use_tls = true;
+        sasl.plain = {
+          username = "jsqr";
+          password_file = "~/.config/halloy/soju-password";
+        };
+      };
+    };
+    themes.kanagawa-dragon = halloyTheme k.dragon;
   };
 
   casa.themeMode.reload = ''
