@@ -47,11 +47,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797862173,
-        "narHash": "sha256-I3VnH9VDG0sIIKefJ9iewaFgpn+wKjfrsflFnxkjy9M=",
+        "lastModified": 1797966021,
+        "narHash": "sha256-a27MYKZu/gRwCiwLBmgFjPiFSo4WYT1N27vaSIKAW3M=",
         "owner": "jsqr",
         "repo": "groundloop.law",
-        "rev": "283492cc75bcbd024b2fe64086b4cf42e99dbe87",
+        "rev": "9ee4132d1bd59e7608962ad89c2c0f218b64cfff",
         "type": "github"
       },
       "original": {
