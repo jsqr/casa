@@ -19,10 +19,16 @@ in
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 14d";
   };
+  launchd.agents.nix-gc.config.ProgramArguments = lib.mkForce [
+    "${pkgs.nix}/bin/nix-collect-garbage"
+    "--delete-older-than"
+    "14d"
+  ];
 
   programs.gh.enable = true;
+
+  nixpkgs.overlays = [ (_: _: { llama-cpp = unstable.llama-cpp; }) ];
 
   # llama-server in router mode, matching the two NixOS hosts: same model
   # ids at 127.0.0.1:8080, so scripts/ask.py --local works here too.
