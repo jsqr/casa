@@ -8,8 +8,13 @@
 # ///
 
 import asyncio
+import os
 import textwrap
 from typing import Annotated
+
+# Read at import: startup banner on stderr and daily update check
+os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
+os.environ.setdefault("PYDANTIC_AI_NO_VERSION_CHECK", "1")
 
 import typer
 from pydantic_ai import Agent
@@ -17,9 +22,13 @@ from pydantic_ai.settings import ModelSettings
 
 app = typer.Typer(no_args_is_help=True)
 
-# llama-server's router on kalliope: OpenAI-compatible, unauthenticated.
 WIDTH = 80
 
+# Mistral 5 is a reasoning model; with minimum setting "low" it's ~3x faster than
+# default ("high" for pydantic-ai)
+MISTRAL_5_REASONING_EFFORTS = frozenset({"low", "high", "max"})
+
+# llama-server's router on kalliope: OpenAI-compatible, unauthenticated.
 LOCAL_MODEL = "gemma-4-E4B"
 LOCAL_BASE_URL = "http://127.0.0.1:8080/v1"
 
@@ -33,7 +42,7 @@ def run(
     system: str,
     prompt: str,
     local: bool,
-    max_tokens: int | None = None,
+    local_max_tokens: int | None = None,
     wrap: bool = False,
 ) -> None:
     if local:
@@ -51,12 +60,18 @@ def run(
         settings = OpenAIChatModelSettings(
             extra_body={"chat_template_kwargs": {"enable_thinking": False}}
         )
+        if local_max_tokens:
+            settings["max_tokens"] = local_max_tokens
     else:
-        agent = Agent(model, system_prompt=system)
-        settings = ModelSettings()
+        from pydantic_ai.models.mistral import MistralModel
+        from pydantic_ai.profiles.mistral import MistralModelProfile
 
-    if max_tokens:
-        settings["max_tokens"] = max_tokens
+        profile = MistralModelProfile(
+            supports_thinking=True,
+            mistral_reasoning_efforts=MISTRAL_5_REASONING_EFFORTS,
+        )
+        agent = Agent(MistralModel(model, profile=profile), system_prompt=system)
+        settings = ModelSettings(thinking="low")
 
     output = asyncio.run(agent.run(prompt, model_settings=settings)).output
 
@@ -70,7 +85,7 @@ def run(
     typer.echo(output)
 
 
-KEN_MODEL = "mistral:mistral-small-latest"
+KEN_MODEL = "mistral-5-nano"
 # Room for ~5 command lines with comments; the local model otherwise rambles.
 KEN_MAX_TOKENS = 256
 KEN_SYSTEM = """
@@ -106,7 +121,7 @@ ls -1a    # includes special . and .. files
 eza -1a   # modern: colorized, git-aware
 """.strip()
 
-MARY_MODEL = "mistral:zai-glm-5-3"
+MARY_MODEL = "mistral-5-flash"
 MARY_SYSTEM = """
 You are a virtual recreation of Mary Somerville (1780-1872), noted polymath, with
 access to additional knowledge through the present day by means of a technological
@@ -117,7 +132,7 @@ style, supplemented with modern terminology (which may be 'quoted') as required.
 """.strip()
 
 
-MARVIN_MODEL = "mistral:zai-glm-5-3"
+MARVIN_MODEL = "mistral-5-flash"
 MARVIN_SYSTEM = """
 You are a paranoid android originally created by the Sirius Cybernetics Corporation.
 You have a brain the size of a planet, but are depressed and bored because you are
@@ -129,7 +144,7 @@ Answer the user's question, reluctantly, in 300 tokens or less,
 
 @app.command()
 def ken(prompt: str, local: Local = False) -> None:
-    run(KEN_MODEL, KEN_SYSTEM, prompt, local, max_tokens=KEN_MAX_TOKENS)
+    run(KEN_MODEL, KEN_SYSTEM, prompt, local, local_max_tokens=KEN_MAX_TOKENS)
 
 
 @app.command()
