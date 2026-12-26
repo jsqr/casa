@@ -35,10 +35,8 @@
           (setenv key val))))))
 
 ;; Packages are provided by Nix (programs.emacs.extraPackages in
-;; home/common.nix), so they're already on the load-path — no package.el /
-;; MELPA, and use-package forms below carry no :ensure/:vc.
-;; package.el still auto-initializes, so M-x package-install remains available
-;; for ad-hoc use after a manual package-refresh-contents.
+;; home/common.nix), so they're already on the load-path and the
+;; use-package forms below do not need :ensure.
 (require 'use-package)
 (setq use-package-always-ensure nil)
 
@@ -170,8 +168,8 @@
 (use-package julia-ts-mode)
 
 ;; Julia LSP (LanguageServer.jl) via eglot.
-;; Registers the julia entry in eglot-server-programs; without it the
-;; (julia-mode . eglot-ensure) hook above eglot with no server program.
+;; Register julia in eglot-server-programs; without it the
+;; (julia-mode . eglot-ensure) hook above fails with no server program.
 (use-package eglot-jl
   :init
   (with-eval-after-load 'eglot
@@ -200,16 +198,15 @@
                 (auto-composition-mode -1)))))
 
 ;; Zig
-;; Classic zig-mode is archived (EOL); zig-ts-mode is the successor.
-;; Grammar comes from Nix (~/.emacs.d/tree-sitter). eglot's built-in server list
-;; covers zig-ts-mode -> zls
+;; Classic zig-mode is EOL, succeeded by zig-ts-mode.  Grammar from Nix
+;; (~/.emacs.d/tree-sitter); eglot's server list covers zig-ts-mode -> zls.
 (use-package zig-ts-mode
   :mode "\\.zig\\'")
 
 ;; Haskell
-;; haskell-mode provides the .hs/.cabal associations and haskell-cabal-mode;
+;; haskell-mode provides .hs/.cabal associations and haskell-cabal-mode;
 ;; remap routes .hs buffers to haskell-ts-mode, which does NOT derive from
-;; haskell-mode, so the hook stays on haskell-ts-mode-hook. Formatting comes
+;; haskell-mode, so the hook remains on haskell-ts-mode-hook. Formatting
 ;; from HLS (ormolu) via eglot rather than a separate binary.
 (use-package haskell-mode
   :config
@@ -295,16 +292,42 @@
    ("C-c n d" . denote-dired)
    ("C-c n g" . denote-grep))
   :config
-  (setq denote-directory (expand-file-name "~/jsqr/redbox/memex/"))
+  ;; Default silo; layout and how to add sister silos: see denote-silo below.
+  (setq denote-directory (expand-file-name "~/jsqr/redbox/denote/poc/"))
   (setq denote-file-type 'markdown-yaml)
 
-  ;; Automatically rename Denote buffers when opening them so that
-  ;; instead of their long file name they have, for example, a literal
-  ;; "[D]" followed by the file's title.  Read the docstring of
-  ;; `denote-rename-buffer-format' for how to modify this.
+  ;; Automatically rename Denote buffers when opening
   (denote-rename-buffer-mode 1))
 
-;; Citar -- bibliography comes from Zotero, auto-exported by Better BibTeX.
+;; Sister silos: project directories under ~/jsqr/redbox/denote/.  Create
+;; a new project by making a directory with .dir-locals.el (copy
+;; denote/poc/.dir-locals.el) and add its path here. List is set in
+;; :init so it is in place before denote-silo loads and before
+;; consult-denote takes a snapshot for its `consult-buffer' silo source.
+(use-package denote-silo
+  :init
+  (setq denote-silo-directories
+        (list (expand-file-name "~/jsqr/redbox/denote/poc/")))
+  :bind
+  (("C-c n s n" . denote-silo-create-note)
+   ("C-c n s o" . denote-silo-open-or-create)
+   ("C-c n s s" . denote-silo-select-silo-then-command)
+   ("C-c n s d" . denote-silo-dired)))
+
+;; Consult integration.  C-c n G is the Consult-powered variant of
+;; C-c n g (denote-grep).
+(use-package consult-denote
+  :bind
+  (("C-c n f" . consult-denote-find)
+   ("C-c n G" . consult-denote-grep))
+  :config
+  (consult-denote-mode 1))
+
+;; Load when Denote loads; :after would defer keys and mode until a keypress.
+(with-eval-after-load 'denote
+  (require 'consult-denote))
+
+;; Citar -- bibliography from Zotero, auto-exported by Better BibTeX.
 ;; citar knows how to insert citations in org, latex and markdown buffers;
 ;; typst is not among them, so there C-c r i inserts the bare key.
 (use-package citar
@@ -314,10 +337,9 @@
   (("C-c r o" . citar-open)
    ("C-c r i" . citar-insert-citation)))
 
-;; Links bibliography entries to Denote notes. citar-denote-file-type follows
-;; denote-file-type, already markdown-yaml above.
+;; Link bibliography entries to Denote notes.  citer-denote-file-type
+;; follows denote-file-type (markdown-yaml above).
 (use-package citar-denote
-  :after (citar denote)
   :bind
   (("C-c r n" . citar-denote-open-note)
    ("C-c r d" . citar-denote-dwim)
@@ -325,6 +347,11 @@
    ("C-c r f" . citar-denote-find-reference))
   :config
   (citar-denote-mode))
+
+;; Load when Citar loads; :after would leave the mode (Denote as notes
+;; source) off until the first C-c r n/d/a/f keypress.
+(with-eval-after-load 'citar
+  (require 'citar-denote))
 
 ;; zsh -- NixOS has no /bin/zsh; resolve the real path via PATH or $SHELL.
 (let ((zsh (or (executable-find "zsh") (getenv "SHELL"))))

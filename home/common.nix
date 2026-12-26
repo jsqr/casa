@@ -419,6 +419,7 @@ in
     extraPackages = epkgs: (with epkgs; [
       envrc
       denote
+      denote-silo
       diminish
       projectile
       dirvish
@@ -440,6 +441,7 @@ in
       vertico
       orderless
       consult
+      consult-denote
       kanagawa-themes
       citar
       citar-denote
