@@ -3,11 +3,11 @@
     "ashokan": {
       "flake": false,
       "locked": {
-        "lastModified": 1797388824,
-        "narHash": "sha256-8ZL9ilaj7eiHcn25WKuxZhelZH6qbpPuaYum9qeS+H0=",
+        "lastModified": 1798593535,
+        "narHash": "sha256-hoEgw8Uxiidl0BofEG8FJcO4A837s4N8YBjunjBfSTs=",
         "owner": "jsqr",
         "repo": "ashokan",
-        "rev": "be3403386585ee02a5651cdbc45442834ceb4ce7",
+        "rev": "0ac21e9983397d9bba9cf84b0ce092018cf4b304",
         "type": "github"
       },
       "original": {
